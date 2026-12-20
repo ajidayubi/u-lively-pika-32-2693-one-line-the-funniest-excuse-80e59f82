@@ -40,9 +40,10 @@ def score(line):
         points += 3
     points += 2 * sum(prop in text for prop in PROPS)
     points += 3 * sum(word in text for word in ESCALATIONS)
-    # A second character who must be dealt with (a paramedic at the
-    # door) turns a claim into a scene, which lands harder.
-    if "paramedic" in text or "doctor" in text:
+    # A second character who must be convinced in person (a paramedic
+    # at the door) turns a claim into a scene, which lands harder
+    # than a remote chatbot or an object asking for hazard pay.
+    if "convince a" in text:
         points += 3
     points += 4 * sum(text.endswith(word + ".") for word in PUNCHLINES)
     if 90 <= len(line) <= 150:
