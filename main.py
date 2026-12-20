@@ -49,7 +49,9 @@ def score(line):
 
 
 def main():
-    winner = max(CANDIDATES, key=score)
+    # On a tie the shorter line wins: it lands faster and the
+    # competition's own tie-break also favours the smaller text.
+    winner = max(CANDIDATES, key=lambda line: (score(line), -len(line)))
     assert 1 <= len(winner) <= 160, len(winner)
     assert "\n" not in winner and winner.strip()
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
